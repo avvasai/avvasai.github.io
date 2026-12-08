@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mechatronics at Deploy (YC F26) | Sai Pranav Avva</title>
+  <meta name="description" content="Founding Mechatronics Engineer at Deploy (YC F26): leader arms, fin-ray demo grippers, enclosures and harnessing, a USB-free CAN link for YAM arms (0 lost in 81,137 messages) and low-latency remote teleop.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Avva Sai Pranav">
+  <meta property="og:title" content="Mechatronics at Deploy (YC F26) | Avva Sai Pranav">
+  <meta property="og:description" content="Founding Mechatronics Engineer at Deploy (YC F26): leader arms, fin-ray demo grippers, enclosures and harnessing, a USB-free CAN link for YAM arms (0 lost in 81,137 messages) and low-latency remote teleop.">
+  <meta property="og:url" content="https://avvasai.github.io/work2/deploy-mechatronics.html">
+  <meta property="og:image" content="https://avvasai.github.io/assets/deploy/can-leader-follower-poster.webp">
+  <meta property="og:image:alt" content="Mechatronics at Deploy (YC F26)">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="masthead">
+  <nav class="pill-nav">
+    <div class="pill-links">
+      <a href="../index.html" class="pill">Home</a>
+      <a href="../index.html#projects" class="pill">Projects</a>
+      <a href="../index.html#resume" class="pill">Resume</a>
+      <a href="../index.html#contact" class="pill">Contact</a>
+    </div>
+    <div class="pill-right">
+      <span class="label">Theme:</span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light theme">
+        <span id="themeKnob">Light</span>
+      </button>
+      <span class="label">Time:</span>
+      <span class="clock" id="clock"></span>
+    </div>
+  </nav>
+</header>
+
+<section class="section">
+  <div class="id-strip">
+    <a href="../index.html" class="id-name" aria-label="Avva Sai Pranav, home page">Avva Sai Pranav</a>
+    <a href="../index.html#projects" class="pager-all">← All projects</a>
+  </div>
+
+
+  <div class="project-layout">
+
+    <!-- STICKY SIDEBAR -->
+    <aside class="project-sidebar" id="projectSidebar">
+      <div class="sidebar-header">On This Page</div>
+      <a href="#summary" class="sidebar-link active">Summary</a>
+      <a href="#leader-arms" class="sidebar-link">Leader Arms</a>
+      <a href="#grippers" class="sidebar-link">Demo Grippers</a>
+      <a href="#enclosures" class="sidebar-link">Enclosures &amp; Harnessing</a>
+      <a href="#can" class="sidebar-link">USB to Direct CAN</a>
+      <a href="#teleop" class="sidebar-link">Remote Teleop</a>
+      <a href="#teleop-results" class="sidebar-link sidebar-sublink">Latency Results</a>
+      <a href="#looking-back" class="sidebar-link">Looking Back</a>
+      <button class="sidebar-top-btn" id="sidebarTopBtn" aria-label="Back to top">↑ Top</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="project-content">
+
+      <!-- SUMMARY -->
+      <div id="summary" class="project-block">
+        <div class="project-hero">
+          <div class="project-hero-text">
+            <h2>Mechatronics at Deploy (YC F26)</h2>
+            <p class="project-hero-meta">Deploy (YC F26) · San Francisco Bay Area · Sep 2026 – Present</p>
+          </div>
+          <div class="hero-diagram-wrap">
+            <video autoplay loop muted playsinline poster="../assets/deploy/can-leader-follower-poster.webp" style="width:100%; border-radius: 8px;" aria-label="A hand-held leader arm teleoperating a YAM follower arm wired directly to a Jetson AGX Orin">
+              <source src="../assets/deploy/can-leader-follower.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="role-box">
+          <dl class="role-meta">
+            <div><dt>Role</dt><dd>Founding Mechatronics Engineer</dd></div>
+            <div><dt>Team</dt><dd>Deploy (YC F26), founding team</dd></div>
+            <div><dt>Tools</dt><dd>Onshape · 3D printing · Sheet metal · Jetson Orin · CAN · Python · WebRTC</dd></div>
+          </dl>
+          <p class="role-heading">What I did</p>
+          <ul class="role-list">
+            <li>Adapted, built and calibrated the hand-held leader arms that operators use to drive and teach the robot</li>
+            <li>Designed fin-ray grippers, adapters and mounts for customer demos, plus enclosures, wire covers and camera mounts for the cell</li>
+            <li>Led the move from USB-C-to-CAN adapters to the Jetson Orin's built-in CAN, and wrote it up for the company blog</li>
+            <li>Built the remote teleop path so an operator anywhere can take over the robot safely, then measured and cut its latency</li>
+          </ul>
+        </div>
+
+        <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
+          Deploy runs learned robot policies on pairs of I2RT YAM arms in warehouse cells and lets a person take over at any moment. I helped scale those cells to three systems built for 12-hour continuous operation. As the mechatronics engineer on a small founding team, my work sat where the mechanical, electrical and software sides meet: the parts the robot holds and is held by, the wires and boards that connect it, and the control link between an operator's hands and the arm.
+        </p>
+
+        <div class="stat-strip">
+          <div class="stat-card">
+            <span class="stat-value">0</span>
+            <span class="stat-unit">lost of 81,137</span>
+            <span class="stat-label">CAN messages in a 30 s cable-wiggle stress test after removing USB</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">~$7</span>
+            <span class="stat-unit">per bus</span>
+            <span class="stat-label">Transceiver hardware that replaced the USB-C-to-CAN adapter</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">~45%</span>
+            <span class="stat-unit">less video lag</span>
+            <span class="stat-label">Operator-seen camera lag, 124–155 ms down to 72–83 ms (p50)</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">35 / 35</span>
+            <span class="stat-unit">checks</span>
+            <span class="stat-label">End-to-end remote teleop run with real leader arms over the cloud</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEADER ARMS -->
+      <div id="leader-arms" class="project-block">
+        <h3>Leader Arms</h3>
+        <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
+          The operator drives the robot with a leader arm: a hand-held, 3D-printed twin of the follower with a handle and a trigger for the gripper. I adapted the open-source leader design for both of our follower sizes, the standard YAM and the larger "Big YAM", and built and calibrated six of them. Each has seven Feetech STS3215 servos read over a Waveshare bus board.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-4); margin: var(--space-4) 0;">
+          <figure>
+            <img loading="lazy" decoding="async" src="../assets/deploy/cad-leader-big.webp" alt="CAD render of the leader arm sized for the larger YAM follower, with handle, trigger and base plate" style="width:100%; border-radius: 8px; background:#fff;">
+            <figcaption>Leader arm for the larger YAM follower (Onshape)</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" src="../assets/deploy/cad-leader-small.webp" alt="CAD render of the leader arm sized for the standard YAM follower" style="width:100%; border-radius: 8px; background:#fff;">
+            <figcaption>Leader arm for the standard YAM, with a torsion-spring assist</figcaption>
+          </figure>
+        </div>
+        <ul class="bullet-list">
+          <li>Two arms on one bus board: servo IDs 1–7 for one arm and 8–14 for the other, with each arm named by its USB board so left and right never swap</li>
+          <li>Per-arm calibration files, including a fix for a trigger whose open and closed ends were swapped</li>
+          <li>Loss detection and automatic reconnect: an unplugged arm reports itself lost, the robot holds still, and the operator sees one clear message saying when it dropped and how to fix it</li>
+          <li>A browser "virtual leader" for testing without hardware: one slider per joint and a three.js view of the two-arm robot built from its URDF, with joint and speed limits enforced</li>
+        </ul>
+      </div>
+
+      <!-- GRIPPERS -->
+      <div id="grippers" class="project-block">
+        <h3>Demo Grippers</h3>
+        <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
+          Each customer demo handles different objects, so the stock gripper fingers rarely fit. For a footwear-handling demo I designed fin-ray fingers, which bend around whatever they press against, in long and short versions, along with a TPU-padded variant. The adapter that joins the fingers to the YAM gripper carriage went through several revisions before the final rebuilt version, and a separate mounting plate places the gripper for the task.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin: var(--space-4) 0;">
+          <figure>
+            <img loading="lazy" decoding="async" src="../assets/deploy/cad-finray-finger.webp" alt="CAD render of a fin-ray gripper finger with internal ribs" style="width:100%; border-radius: 8px; background:#fff;">
+            <figcaption>Fin-ray finger: the ribs let it wrap around the object</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" src="../assets/deploy/cad-gripper-adapter.webp" alt="CAD render of the adapter joining fin-ray fingers to the gripper carriage" style="width:100%; border-radius: 8px; background:#fff;">
+            <figcaption>Finger-to-carriage adapter, final revision</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" src="../assets/deploy/cad-gripper-mount.webp" alt="CAD render of a slotted gripper mounting plate" style="width:100%; border-radius: 8px; background:#fff;">
+            <figcaption>Gripper mounting plate</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- ENCLOSURES -->
+      <div id="enclosures" class="project-block">
+        <h3>Enclosures, Harnessing &amp; Mounts</h3>
+        <!-- TODO(Sai): add specifics for the sheet-metal enclosures (what they house, material/gauge, how they were made). -->
+        <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
+          A robot that runs all day needs its electronics protected and its cables under control. I made sheet-metal enclosures for the cell's electronics and built its wiring harnesses, and designed printed parts around them: an enclosure for the CAN serial board, a parametric wire cover with spacers that routes cable runs along the frame, and mounts for the top and wrist cameras.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin: var(--space-4) 0;">
+          <figure>
+            <img loading="lazy" decoding="async" src="../assets/deploy/cad-can-enclosure.webp" alt="CAD render of a slotted-flange enclosure for the CAN serial board" style="width:100%; border-radius: 8px; background:#fff;">
+            <figcaption>CAN serial board enclosure</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" src="../assets/deploy/cad-wire-cover.webp" alt="CAD render of a U-shaped parametric wire cover with mounting slots" style="width:100%; border-radius: 8px; background:#fff;">
+            <figcaption>Parametric wire cover for harness runs</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" src="../assets/deploy/cad-camera-mount.webp" alt="CAD render of an angled camera mount for an extrusion frame" style="width:100%; border-radius: 8px; background:#fff;">
+            <figcaption>Angled camera mount for the frame</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- CAN -->
+      <div id="can" class="project-block">
+        <h3>Cutting the Cord: USB to Direct CAN</h3>
+        <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
+          Out of the box, each YAM arm talks to the computer through a small USB-C-to-CAN adapter. With one arm on a desk that works. With two followers, two leaders and several USB cameras, adapters dropped off the bus, the software never reconnected, and an arm could stop mid-motion and fall when its gravity compensation switched off. The adapter ports also started to wear out.
+        </p>
+        <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
+          The motors don't speak USB at all; they speak CAN. I read I2RT's open-source driver to decode the frames on the wire. Each motor command is an 8-byte "MIT" frame that tells the motor to act like a spring: target position and velocity, stiffness, damping and a feed-forward torque. Then I wired the arms straight to the two CAN controllers built into the Jetson AGX Orin, each through an SN65HVD230 transceiver. Every arm ships with the same motor IDs, so each arm gets its own bus. To the software the new link looks identical, so I2RT's library ran without a single change.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4); margin: var(--space-4) 0;">
+          <figure>
+            <img loading="lazy" decoding="async" src="../assets/deploy/can-before-after.webp" alt="Before: the arm connected through a USB-C to CAN adapter. After: the arm wired directly to the Jetson Orin's CAN pins" style="width:100%; border-radius: 8px;">
+            <figcaption>Before and after: same arm, adapter removed</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" src="../assets/deploy/can-orin-wiring.webp" alt="Wiring diagram: Jetson Orin 40-pin header to two SN65HVD230 transceivers, each driving one YAM arm" style="width:100%; border-radius: 8px; background:#fff;">
+            <figcaption>Wiring: one transceiver and one bus per arm</figcaption>
+          </figure>
+        </div>
+        <ul class="bullet-list">
+          <li>Stress test on new cables: all seven motors of one arm exchanging messages as fast as the bus allows for 30 s while the cable was wiggled at both ends. 81,137 messages, none lost, every reply in about 1 ms</li>
+          <li>Through the USB hubs, a few messages in every million went missing, and one lost message is enough to freeze an arm</li>
+          <li>Stopping the arm now holds it in place instead of letting it fall</li>
+          <li>Arms, cameras and the policy now run on one Orin, on one clock, with no USB chain in the motor path</li>
+        </ul>
+        <p style="color:var(--text); font-size: var(--text-sm); margin: var(--space-4) 0;">
+          I wrote this up for Deploy's engineering blog, and we open-sourced the code, frame reference and wiring guide.
+        </p>
+        <div class="resume-actions" style="margin-bottom: var(--space-4);">
+          <a href="https://deployrobotics.co/blog/cutting-the-cord/" class="btn-outline" target="_blank" rel="noopener">Read the blog post</a>
+          <a href="https://www.linkedin.com/feed/update/urn:li:activity:7529222954241536001/" class="btn-outline" target="_blank" rel="noopener">LinkedIn post</a>
+          <a href="https://github.com/deployrobotics/i2rt/tree/direct-can/direct_can" class="btn-outline" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
+      </div>
+
+      <!-- TELEOP -->
+      <div id="teleop" class="project-block">
+        <h3>Remote Teleop</h3>
+        <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
+          When a policy gets stuck, a person has to take over, and often that person isn't in the room. The first remote setup ran a second copy of the robot's controller on the operator's laptop, so basic actions like Run, hold-to-home and open gripper broke, and in one hardware run every one of the 1,800 actions per minute counted as a takeover. I rebuilt it so a single controller stays at the robot and the operator's laptop becomes a peripheral that streams raw leader-arm readings over LiveKit (WebRTC). The robot's own web interface is tunnelled to the operator over the same link, so the operator sees exactly the controls they would see in the room.
+        </p>
+        <ul class="bullet-list">
+          <li>A version handshake refuses to connect an operator station running a mismatched message format</li>
+          <li>If the link or a leader arm drops, control returns to the robot, the policy stops and the arm holds stiffly in place. It never moves on its own until someone presses Take over</li>
+          <li>Every takeover is speed-capped, so the follower eases onto the leader's pose instead of jumping to it</li>
+          <li>Recorder controls for collecting training data: pick the task prompt with the mouse wheel, send it with a middle click, with a colour-blind-safe colour per prompt</li>
+        </ul>
+        <figure style="margin: var(--space-4) 0;">
+          <video playsinline preload="metadata" controls muted poster="../assets/deploy/teleop-sim-compare-poster.webp" style="width:100%; border-radius: 8px;" aria-label="Side-by-side comparison of the frame the robot rendered and what the remote operator saw, with the lag printed on each frame">
+            <source src="../assets/deploy/teleop-sim-compare.mp4" type="video/mp4">
+          </video>
+          <figcaption>Frame matching in simulation: what the robot rendered (left) against what the remote operator saw (right), with the measured lag on each frame</figcaption>
+        </figure>
+      </div>
+
+      <!-- TELEOP RESULTS -->
+      <div id="teleop-results" class="project-subblock">
+        <h4 style="color:var(--headline); margin-bottom: var(--space-3);">Measuring and cutting latency</h4>
+        <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
+          You can't fix lag you can't see, so I built the measuring tools first: a clock-offset tool that syncs the two laptops to within about 3 ms (the system clock was off by about 600 ms), a packet-capture tool for video bitrate and loss, and a frame matcher that pairs each frame the robot rendered with what appeared on the operator's screen. With those, each leg of the round trip could be measured, and the legs added up to within 2.9 ms of the measured total.
+        </p>
+        <div style="overflow-x: auto;">
+          <table style="width:100%; border-collapse: collapse; font-size: var(--text-sm);">
+            <thead><tr style="border-bottom: 1px solid var(--border);"><th style="padding: var(--space-2); text-align: left; color: var(--headline);">Change</th><th style="padding: var(--space-2); text-align: right; color: var(--headline);">Before</th><th style="padding: var(--space-2); text-align: right; color: var(--headline);">After</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border);"><td style="padding: var(--space-2); text-align: left;">Operator-seen camera lag (p50, real hardware)</td><td style="padding: var(--space-2); text-align: right;">124–155 ms</td><td style="padding: var(--space-2); text-align: right;">72–83 ms</td></tr>
+              <tr style="border-bottom: 1px solid var(--border);"><td style="padding: var(--space-2); text-align: left;">Video encode + network + decode (software decode)</td><td style="padding: var(--space-2); text-align: right;">105–108 ms</td><td style="padding: var(--space-2); text-align: right;">~70 ms</td></tr>
+              <tr style="border-bottom: 1px solid var(--border);"><td style="padding: var(--space-2); text-align: left;">Command lag in the bridge (forward on arrival)</td><td style="padding: var(--space-2); text-align: right;">17.9 ms</td><td style="padding: var(--space-2); text-align: right;">1.5 ms</td></tr>
+              <tr style="border-bottom: 1px solid var(--border);"><td style="padding: var(--space-2); text-align: left;">Command lag at the robot (phase-locked loop)</td><td style="padding: var(--space-2); text-align: right;">30.3 ms</td><td style="padding: var(--space-2); text-align: right;">4.6 ms</td></tr>
+              <tr style="border-bottom: 1px solid var(--border);"><td style="padding: var(--space-2); text-align: left;">Round trip (p50)</td><td style="padding: var(--space-2); text-align: right;">174.9 ms</td><td style="padding: var(--space-2); text-align: right;">155.9 ms</td></tr>
+              <tr style="border-bottom: 1px solid var(--border);"><td style="padding: var(--space-2); text-align: left;">Camera frame size in the viewer</td><td style="padding: var(--space-2); text-align: right;">~900 KB</td><td style="padding: var(--space-2); text-align: right;">~43 KB</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- LOOKING BACK -->
+      <div id="looking-back" class="project-block">
+        <h3>Looking Back</h3>
+        <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
+          Going from academic research to real deployments has been as wild and rewarding as I hoped. The lesson that stuck is that reliability is most of the job. A robot that works in a demo isn't deployed; the work is in the cable that doesn't drop, the arm that holds still when the link dies, and the operator who can trust what they see on screen.
+        </p>
+      </div>
+
+    </div><!-- end project-content -->
+  </div><!-- end project-layout -->
+
+  <nav class="project-pager" aria-label="More projects">
+    <a class="pager-link pager-prev" href="mito-dex.html"><span class="pager-label">← Previous</span><span class="pager-title">Mito Dex (Startup)</span></a>
+    <a class="pager-all" href="../index.html#projects">All projects</a>
+    <a class="pager-link pager-next" href="bistable-magnetic-gripper.html"><span class="pager-label">Next →</span><span class="pager-title">Bistable Magnetic Gripper</span></a>
+  </nav>
+
+</section>
+
+<footer class="footer">
+  <span>© <span id="year"></span> Avva Sai Pranav</span>
+</footer>
+
+<script>
+  // ── Theme & Clock ──
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const knob = document.getElementById('themeKnob');
+  const clockEl = document.getElementById('clock');
+  const yearEl = document.getElementById('year');
+
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    knob.textContent = theme === 'dark' ? 'Light' : 'Dark';
+    try { localStorage.setItem('site-theme', theme); } catch (e) {}
+  }
+
+  let saved = null;
+  try { saved = localStorage.getItem('site-theme'); } catch (e) {}
+  const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+  applyTheme(saved || (prefersLight ? 'light' : 'dark'));
+
+  toggle.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+  });
+
+  function tickClock() {
+    if (clockEl) clockEl.textContent = new Date().toLocaleTimeString('en-GB');
+  }
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  // ── Sidebar Scrollspy ──
+  const sidebar = document.querySelector('.project-sidebar');
+  const sidebarHeader = document.querySelector('.sidebar-header');
+  const sidebarLinks = document.querySelectorAll('.sidebar-link');
+  const sections = [];
+
+  sidebarLinks.forEach(link => {
+    const targetId = link.getAttribute('href').substring(1);
+    const target = document.getElementById(targetId);
+    if (target) sections.push({ id: targetId, el: target, link: link });
+  });
+
+  function scrollSidebarToActive(activeLink) {
+    if (!sidebar || !activeLink) return;
+    const sidebarRect = sidebar.getBoundingClientRect();
+    const linkRect = activeLink.getBoundingClientRect();
+    const headerHeight = sidebarHeader ? sidebarHeader.offsetHeight : 0;
+    if (linkRect.top < sidebarRect.top + headerHeight || linkRect.bottom > sidebarRect.bottom) {
+      activeLink.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  }
+
+  function updateActiveLink() {
+    let current = sections[0];
+    const scrollY = window.scrollY;
+    for (const sec of sections) {
+      if (scrollY >= sec.el.offsetTop - 180) current = sec;
+    }
+    sidebarLinks.forEach(l => l.classList.remove('active'));
+    if (current && current.link) {
+      current.link.classList.add('active');
+      scrollSidebarToActive(current.link);
+    }
+  }
+
+  sidebarLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = link.getAttribute('href').substring(1);
+      const target = document.getElementById(targetId);
+      if (target) {
+        const headerOffset = parseFloat(getComputedStyle(target).scrollMarginTop) || 160;
+        const offsetPosition = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+        sidebarLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        scrollSidebarToActive(link);
+      }
+    });
+  });
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => { updateActiveLink(); ticking = false; });
+      ticking = true;
+    }
+  });
+  updateActiveLink();
+
+  // ── Back to Top Button ──
+  const topBtn = document.getElementById('sidebarTopBtn');
+  if (topBtn) {
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (sidebar) sidebar.scrollTo({ top: 0, behavior: 'smooth' });
+      sidebarLinks.forEach(link => link.classList.remove('active'));
+      if (sidebarLinks[0]) sidebarLinks[0].classList.add('active');
+    });
+  }
+</script>
+
+</body>

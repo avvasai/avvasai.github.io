@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mechatronics at Deploy (YC F26) | Sai Pranav Avva</title>
-  <meta name="description" content="Founding Mechatronics Engineer at Deploy (YC F26): leader arms, fin-ray demo grippers, enclosures and harnessing, a USB-free CAN link for YAM arms (0 lost in 81,137 messages) and low-latency remote teleop.">
+  <meta name="description" content="Founding Mechatronics Engineer at Deploy (YC F26): leader arms, fin-ray demo grippers, enclosures and harnessing, a USB-free CAN link for YAM arms (0 lost in 81,137 messages), hand-guided waypoint teaching, remote teleop with a 55 ms faster round trip, a custom low-lag robot viewer, a Quest headset viewer, and rig commissioning (camera calibration, 1,765 repaired takes).">
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../assets/favicon.ico" sizes="any">
   <link rel="icon" href="../assets/favicon-32.png" type="image/png">
@@ -12,11 +12,41 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Avva Sai Pranav">
   <meta property="og:title" content="Mechatronics at Deploy (YC F26) | Avva Sai Pranav">
-  <meta property="og:description" content="Founding Mechatronics Engineer at Deploy (YC F26): leader arms, fin-ray demo grippers, enclosures and harnessing, a USB-free CAN link for YAM arms (0 lost in 81,137 messages) and low-latency remote teleop.">
+  <meta property="og:description" content="Founding Mechatronics Engineer at Deploy (YC F26): leader arms, fin-ray demo grippers, enclosures and harnessing, a USB-free CAN link for YAM arms (0 lost in 81,137 messages), hand-guided waypoint teaching, remote teleop with a 55 ms faster round trip, a custom low-lag robot viewer, a Quest headset viewer, and rig commissioning (camera calibration, 1,765 repaired takes).">
   <meta property="og:url" content="https://avvasai.github.io/work2/deploy-mechatronics.html">
   <meta property="og:image" content="https://avvasai.github.io/assets/deploy/can-leader-follower-poster.webp">
   <meta property="og:image:alt" content="Mechatronics at Deploy (YC F26)">
   <meta name="twitter:card" content="summary_large_image">
+  <style>
+    /* Before -> after dumbbell charts (this page only). Hollow ring = before,
+       filled dot = after, value text beside each row: identity never rests on colour. */
+    .db { margin: var(--space-4) 0; font-size: var(--text-xs); color: var(--text); }
+    .db-legend { display: flex; gap: var(--space-4); color: var(--text-dim); margin-bottom: var(--space-2); }
+    .db-key { display: inline-flex; align-items: center; gap: 6px; }
+    .db-row { display: grid; grid-template-columns: minmax(8rem, 13rem) 1fr 8.5rem; align-items: center; gap: var(--space-3); padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .db-row:hover { background: var(--bg-elevated); }
+    .db-label { color: var(--text); }
+    .db-track { position: relative; height: 14px; }
+    .db-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--border); }
+    .db-bar { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--text-faint); border-radius: 1px; }
+    .db-dot { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; box-sizing: border-box; }
+    .db-before { border: 2px solid var(--text-faint); background: var(--bg); }
+    .db-after { background: var(--accent-bright); box-shadow: 0 0 0 2px var(--bg); }
+    .db-old.db-after { background: var(--text-faint); }
+    .db-val { text-align: right; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+    .db-val strong { color: var(--headline); }
+    .db-axis { display: grid; grid-template-columns: minmax(8rem, 13rem) 1fr 8.5rem; gap: var(--space-3); color: var(--text-faint); padding-top: 4px; }
+    .db-axis span:nth-child(2) { display: flex; justify-content: space-between; }
+    .db details { margin-top: var(--space-2); color: var(--text-dim); }
+    .db table { width: 100%; border-collapse: collapse; margin-top: var(--space-2); }
+    .db th, .db td { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--border); }
+    .db th:first-child, .db td:first-child { text-align: left; }
+    @media (max-width: 640px) {
+      .db-row, .db-axis { grid-template-columns: 1fr 7rem; }
+      .db-label { grid-column: 1 / -1; }
+      .db-axis span:first-child { display: none; }
+    }
+  </style>
 </head>
 <body>
 <header class="masthead">
@@ -55,8 +85,14 @@
       <a href="#grippers" class="sidebar-link">Demo Grippers</a>
       <a href="#enclosures" class="sidebar-link">Enclosures &amp; Harnessing</a>
       <a href="#can" class="sidebar-link">USB to Direct CAN</a>
+      <a href="#can-bringup" class="sidebar-link sidebar-sublink">Bench Bring-Up</a>
+      <a href="#waypoints" class="sidebar-link">Hand-Guided Waypoints</a>
       <a href="#teleop" class="sidebar-link">Remote Teleop</a>
       <a href="#teleop-results" class="sidebar-link sidebar-sublink">Latency Results</a>
+      <a href="#viewer" class="sidebar-link">Custom Viewer</a>
+      <a href="#headset" class="sidebar-link">Headset Viewer</a>
+      <a href="#commissioning" class="sidebar-link">Commissioning &amp; Data</a>
+      <a href="#branches" class="sidebar-link">Branches</a>
       <a href="#looking-back" class="sidebar-link">Looking Back</a>
       <button class="sidebar-top-btn" id="sidebarTopBtn" aria-label="Back to top">↑ Top</button>
     </aside>
@@ -82,41 +118,43 @@
           <dl class="role-meta">
             <div><dt>Role</dt><dd>Founding Mechatronics Engineer</dd></div>
             <div><dt>Team</dt><dd>Deploy (YC F26), founding team</dd></div>
-            <div><dt>Tools</dt><dd>Onshape · 3D printing · Sheet metal · Jetson Orin · CAN · Python · WebRTC</dd></div>
+            <div><dt>Tools</dt><dd>Onshape · 3D printing · Sheet metal · Jetson Orin · CAN · Arduino · Python · MuJoCo · WebRTC · WebXR</dd></div>
           </dl>
           <p class="role-heading">What I did</p>
           <ul class="role-list">
-            <li>Adapted, built and calibrated the hand-held leader arms that operators use to drive and teach the robot</li>
-            <li>Designed fin-ray grippers, adapters and mounts for customer demos, plus enclosures, wire covers and camera mounts for the cell</li>
-            <li>Led the move from USB-C-to-CAN adapters to the Jetson Orin's built-in CAN, and wrote it up for the company blog</li>
-            <li>Built the remote teleop path so an operator anywhere can take over the robot safely, then measured and cut its latency</li>
+            <li>Built leader arms, demo grippers, enclosures and harnessing for the robot cells</li>
+            <li>Replaced USB-to-CAN adapters with the Jetson Orin's own CAN bus</li>
+            <li>Rebuilt remote teleop and cut its hardware round trip by 55 ms</li>
+            <li>Built a live robot viewer and a Quest headset viewer for operators</li>
+            <li>Calibrated cameras across rigs and repaired 1,765 takes recorded with swapped arms</li>
+            <li>Owned the <code>jetson-arm</code>, <code>teleop-pipeline</code> and <code>teleop-pipeline-quest</code> branches</li>
           </ul>
         </div>
 
         <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
-          Deploy runs learned robot policies on pairs of I2RT YAM arms in warehouse cells and lets a person take over at any moment. I helped scale those cells to three systems built for 12-hour continuous operation. As the mechatronics engineer on a small founding team, my work sat where the mechanical, electrical and software sides meet: the parts the robot holds and is held by, the wires and boards that connect it, and the control link between an operator's hands and the arm.
+          Deploy runs learned policies on pairs of I2RT YAM arms in warehouse cells, and a person can take over at any moment. I helped scale those cells to three systems built for 12-hour shifts, working where the mechanical, electrical and software sides meet.
         </p>
 
         <div class="stat-strip">
           <div class="stat-card">
             <span class="stat-value">0</span>
             <span class="stat-unit">lost of 81,137</span>
-            <span class="stat-label">CAN messages in a 30 s cable-wiggle stress test after removing USB</span>
+            <span class="stat-label">CAN messages in a cable-wiggle stress test after removing USB</span>
           </div>
           <div class="stat-card">
-            <span class="stat-value">~$7</span>
-            <span class="stat-unit">per bus</span>
-            <span class="stat-label">Transceiver hardware that replaced the USB-C-to-CAN adapter</span>
+            <span class="stat-value">−55 ms</span>
+            <span class="stat-unit">round trip</span>
+            <span class="stat-label">Remote teleop on real hardware, 234.7 → 179.4 ms (p50)</span>
           </div>
           <div class="stat-card">
-            <span class="stat-value">~45%</span>
-            <span class="stat-unit">less video lag</span>
-            <span class="stat-label">Operator-seen camera lag, 124–155 ms down to 72–83 ms (p50)</span>
+            <span class="stat-value">+16 MB</span>
+            <span class="stat-unit">vs +12 GB</span>
+            <span class="stat-label">Memory growth, my viewer vs the old one, 2-minute stress test</span>
           </div>
           <div class="stat-card">
-            <span class="stat-value">35 / 35</span>
-            <span class="stat-unit">checks</span>
-            <span class="stat-label">End-to-end remote teleop run with real leader arms over the cloud</span>
+            <span class="stat-value">1,765</span>
+            <span class="stat-unit">takes repaired</span>
+            <span class="stat-label">11.6 hours of training data with swapped arms, 0 failures</span>
           </div>
         </div>
       </div>
@@ -125,23 +163,22 @@
       <div id="leader-arms" class="project-block">
         <h3>Leader Arms</h3>
         <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
-          The operator drives the robot with a leader arm: a hand-held, 3D-printed twin of the follower with a handle and a trigger for the gripper. I adapted the open-source leader design for both of our follower sizes, the standard YAM and the larger "Big YAM", and built and calibrated six of them. Each has seven Feetech STS3215 servos read over a Waveshare bus board.
+          Operators drive the robot with a hand-held, 3D-printed twin of the follower. I adapted the open-source design for both follower sizes and built and calibrated six, each with seven Feetech servos.
         </p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-4); margin: var(--space-4) 0;">
           <figure>
             <img loading="lazy" decoding="async" src="../assets/deploy/cad-leader-big.webp" alt="CAD render of the leader arm sized for the larger YAM follower, with handle, trigger and base plate" style="width:100%; border-radius: 8px; background:#fff;">
-            <figcaption>Leader arm for the larger YAM follower (Onshape)</figcaption>
+            <figcaption>Leader for the larger YAM (Onshape)</figcaption>
           </figure>
           <figure>
             <img loading="lazy" decoding="async" src="../assets/deploy/cad-leader-small.webp" alt="CAD render of the leader arm sized for the standard YAM follower" style="width:100%; border-radius: 8px; background:#fff;">
-            <figcaption>Leader arm for the standard YAM, with a torsion-spring assist</figcaption>
+            <figcaption>Leader for the standard YAM, with a torsion-spring assist</figcaption>
           </figure>
         </div>
         <ul class="bullet-list">
-          <li>Two arms on one bus board: servo IDs 1–7 for one arm and 8–14 for the other, with each arm named by its USB board so left and right never swap</li>
-          <li>Per-arm calibration files, including a fix for a trigger whose open and closed ends were swapped</li>
-          <li>Loss detection and automatic reconnect: an unplugged arm reports itself lost, the robot holds still, and the operator sees one clear message saying when it dropped and how to fix it</li>
-          <li>A browser "virtual leader" for testing without hardware: one slider per joint and a three.js view of the two-arm robot built from its URDF, with joint and speed limits enforced</li>
+          <li>Two arms on one bus board (servo IDs 1–7 and 8–14), each named by its USB board so sides never swap</li>
+          <li>An unplugged arm reports itself lost, the robot holds still, and the operator sees when and how to fix it</li>
+          <li>A browser "virtual leader" with joint sliders and a 3D view, for testing without hardware</li>
         </ul>
       </div>
 
@@ -149,16 +186,16 @@
       <div id="grippers" class="project-block">
         <h3>Demo Grippers</h3>
         <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
-          Each customer demo handles different objects, so the stock gripper fingers rarely fit. For a footwear-handling demo I designed fin-ray fingers, which bend around whatever they press against, in long and short versions, along with a TPU-padded variant. The adapter that joins the fingers to the YAM gripper carriage went through several revisions before the final rebuilt version, and a separate mounting plate places the gripper for the task.
+          For a footwear demo I designed fin-ray fingers, which bend around what they press against, in long, short and TPU-padded versions, plus the adapter and mounting plate that fit them to the YAM.
         </p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin: var(--space-4) 0;">
           <figure>
             <img loading="lazy" decoding="async" src="../assets/deploy/cad-finray-finger.webp" alt="CAD render of a fin-ray gripper finger with internal ribs" style="width:100%; border-radius: 8px; background:#fff;">
-            <figcaption>Fin-ray finger: the ribs let it wrap around the object</figcaption>
+            <figcaption>Fin-ray finger</figcaption>
           </figure>
           <figure>
             <img loading="lazy" decoding="async" src="../assets/deploy/cad-gripper-adapter.webp" alt="CAD render of the adapter joining fin-ray fingers to the gripper carriage" style="width:100%; border-radius: 8px; background:#fff;">
-            <figcaption>Finger-to-carriage adapter, final revision</figcaption>
+            <figcaption>Finger-to-carriage adapter</figcaption>
           </figure>
           <figure>
             <img loading="lazy" decoding="async" src="../assets/deploy/cad-gripper-mount.webp" alt="CAD render of a slotted gripper mounting plate" style="width:100%; border-radius: 8px; background:#fff;">
@@ -172,20 +209,20 @@
         <h3>Enclosures, Harnessing &amp; Mounts</h3>
         <!-- TODO(Sai): add specifics for the sheet-metal enclosures (what they house, material/gauge, how they were made). -->
         <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
-          A robot that runs all day needs its electronics protected and its cables under control. I made sheet-metal enclosures for the cell's electronics and built its wiring harnesses, and designed printed parts around them: an enclosure for the CAN serial board, a parametric wire cover with spacers that routes cable runs along the frame, and mounts for the top and wrist cameras.
+          Sheet-metal enclosures and wiring harnesses for the cell, plus printed parts around them.
         </p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin: var(--space-4) 0;">
           <figure>
             <img loading="lazy" decoding="async" src="../assets/deploy/cad-can-enclosure.webp" alt="CAD render of a slotted-flange enclosure for the CAN serial board" style="width:100%; border-radius: 8px; background:#fff;">
-            <figcaption>CAN serial board enclosure</figcaption>
+            <figcaption>CAN board enclosure</figcaption>
           </figure>
           <figure>
             <img loading="lazy" decoding="async" src="../assets/deploy/cad-wire-cover.webp" alt="CAD render of a U-shaped parametric wire cover with mounting slots" style="width:100%; border-radius: 8px; background:#fff;">
-            <figcaption>Parametric wire cover for harness runs</figcaption>
+            <figcaption>Parametric wire cover</figcaption>
           </figure>
           <figure>
             <img loading="lazy" decoding="async" src="../assets/deploy/cad-camera-mount.webp" alt="CAD render of an angled camera mount for an extrusion frame" style="width:100%; border-radius: 8px; background:#fff;">
-            <figcaption>Angled camera mount for the frame</figcaption>
+            <figcaption>Angled camera mount</figcaption>
           </figure>
         </div>
       </div>
@@ -194,30 +231,22 @@
       <div id="can" class="project-block">
         <h3>Cutting the Cord: USB to Direct CAN</h3>
         <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
-          Out of the box, each YAM arm talks to the computer through a small USB-C-to-CAN adapter. With one arm on a desk that works. With two followers, two leaders and several USB cameras, adapters dropped off the bus, the software never reconnected, and an arm could stop mid-motion and fall when its gravity compensation switched off. The adapter ports also started to wear out.
-        </p>
-        <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
-          The motors don't speak USB at all; they speak CAN. I read I2RT's open-source driver to decode the frames on the wire. Each motor command is an 8-byte "MIT" frame that tells the motor to act like a spring: target position and velocity, stiffness, damping and a feed-forward torque. Then I wired the arms straight to the two CAN controllers built into the Jetson AGX Orin, each through an SN65HVD230 transceiver. Every arm ships with the same motor IDs, so each arm gets its own bus. To the software the new link looks identical, so I2RT's library ran without a single change.
+          With two followers, two leaders and several cameras on USB, the arms' USB-to-CAN adapters dropped off the bus, and an arm could stop mid-motion and fall. The motors speak CAN, so I wired each arm straight to one of the Jetson Orin's built-in CAN controllers through a ~$7 transceiver. I2RT's library ran unchanged.
         </p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4); margin: var(--space-4) 0;">
           <figure>
             <img loading="lazy" decoding="async" src="../assets/deploy/can-before-after.webp" alt="Before: the arm connected through a USB-C to CAN adapter. After: the arm wired directly to the Jetson Orin's CAN pins" style="width:100%; border-radius: 8px;">
-            <figcaption>Before and after: same arm, adapter removed</figcaption>
+            <figcaption>Same arm, adapter removed</figcaption>
           </figure>
           <figure>
             <img loading="lazy" decoding="async" src="../assets/deploy/can-orin-wiring.webp" alt="Wiring diagram: Jetson Orin 40-pin header to two SN65HVD230 transceivers, each driving one YAM arm" style="width:100%; border-radius: 8px; background:#fff;">
-            <figcaption>Wiring: one transceiver and one bus per arm</figcaption>
+            <figcaption>One transceiver and one bus per arm</figcaption>
           </figure>
         </div>
         <ul class="bullet-list">
-          <li>Stress test on new cables: all seven motors of one arm exchanging messages as fast as the bus allows for 30 s while the cable was wiggled at both ends. 81,137 messages, none lost, every reply in about 1 ms</li>
-          <li>Through the USB hubs, a few messages in every million went missing, and one lost message is enough to freeze an arm</li>
+          <li><strong>0 of 81,137</strong> messages lost in a 30 s cable-wiggle test, every reply in about 1 ms. Through USB hubs, a few per million went missing</li>
           <li>Stopping the arm now holds it in place instead of letting it fall</li>
-          <li>Arms, cameras and the policy now run on one Orin, on one clock, with no USB chain in the motor path</li>
         </ul>
-        <p style="color:var(--text); font-size: var(--text-sm); margin: var(--space-4) 0;">
-          I wrote this up for Deploy's engineering blog, and we open-sourced the code, frame reference and wiring guide.
-        </p>
         <div class="resume-actions" style="margin-bottom: var(--space-4);">
           <a href="https://deployrobotics.co/blog/cutting-the-cord/" class="btn-outline" target="_blank" rel="noopener">Read the blog post</a>
           <a href="https://www.linkedin.com/feed/update/urn:li:activity:7529222954241536001/" class="btn-outline" target="_blank" rel="noopener">LinkedIn post</a>
@@ -225,23 +254,49 @@
         </div>
       </div>
 
+      <!-- CAN BRING-UP -->
+      <div id="can-bringup" class="project-subblock">
+        <h4 style="color:var(--headline); margin-bottom: var(--space-3);">Bench bring-up on an Arduino</h4>
+        <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
+          Before the Orin, I learned the bus on Arduinos with MCP2515 modules: first two boards talking to each other, then one real arm.
+        </p>
+        <ul class="bullet-list">
+          <li>Read the arm safely by sending only <em>disable</em> frames: the motors stay limp but still report position</li>
+          <li>Decoded each motor type's ranges and fault codes by hand, and found the handle trigger is a separate encoder</li>
+          <li>Drove the teaching arm from a Feetech leader: engages only within 10°, 0.02 rad per step, lowers gently on exit</li>
+          <li>Turned it into six onboarding guides (~5,000 lines) and two interactive architecture diagrams</li>
+        </ul>
+      </div>
+
+      <!-- WAYPOINTS -->
+      <div id="waypoints" class="project-block">
+        <h3>Hand-Guided Waypoints</h3>
+        <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
+          Push a follower arm through a motion by hand and save it as a path the robot can replay. The guided arm floats under gravity compensation with zero stiffness; the other arm holds still. Sampled at 30 Hz into the format our scripted routes already use.
+        </p>
+        <ul class="bullet-list">
+          <li>Friction compensation switched off, so the arm doesn't creep away from your hand</li>
+          <li>Grippers stay limp: one held at its mechanical stop overheats in seconds</li>
+          <li>Fixed a bug where Ctrl-C lost every take, by sampling on the main thread</li>
+        </ul>
+      </div>
+
       <!-- TELEOP -->
       <div id="teleop" class="project-block">
         <h3>Remote Teleop</h3>
         <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
-          When a policy gets stuck, a person has to take over, and often that person isn't in the room. The first remote setup ran a second copy of the robot's controller on the operator's laptop, so basic actions like Run, hold-to-home and open gripper broke, and in one hardware run every one of the 1,800 actions per minute counted as a takeover. I rebuilt it so a single controller stays at the robot and the operator's laptop becomes a peripheral that streams raw leader-arm readings over LiveKit (WebRTC). The robot's own web interface is tunnelled to the operator over the same link, so the operator sees exactly the controls they would see in the room.
+          The first remote setup ran a second controller on the operator's laptop, which flagged every action as a takeover and broke Run, home and gripper controls. I rebuilt it so one controller stays at the robot and the laptop just streams leader-arm readings over WebRTC, with the robot's full interface tunnelled back.
         </p>
         <ul class="bullet-list">
-          <li>A version handshake refuses to connect an operator station running a mismatched message format</li>
-          <li>If the link or a leader arm drops, control returns to the robot, the policy stops and the arm holds stiffly in place. It never moves on its own until someone presses Take over</li>
-          <li>Every takeover is speed-capped, so the follower eases onto the leader's pose instead of jumping to it</li>
-          <li>Recorder controls for collecting training data: pick the task prompt with the mouse wheel, send it with a middle click, with a colour-blind-safe colour per prompt</li>
+          <li>If the link or an arm drops, the robot stops and holds. It moves again only on a fresh Take over</li>
+          <li>Every takeover is speed-capped at 0.02 rad per tick by the robot's own clamp</li>
+          <li>35 of 35 end-to-end checks with real leader arms over the cloud, including killing the link mid-takeover</li>
         </ul>
         <figure style="margin: var(--space-4) 0;">
           <video playsinline preload="metadata" controls muted poster="../assets/deploy/teleop-sim-compare-poster.webp" style="width:100%; border-radius: 8px;" aria-label="Side-by-side comparison of the frame the robot rendered and what the remote operator saw, with the lag printed on each frame">
             <source src="../assets/deploy/teleop-sim-compare.mp4" type="video/mp4">
           </video>
-          <figcaption>Frame matching in simulation: what the robot rendered (left) against what the remote operator saw (right), with the measured lag on each frame</figcaption>
+          <figcaption>What the robot rendered (left) vs what the remote operator saw (right), lag on each frame</figcaption>
         </figure>
       </div>
 
@@ -249,18 +304,95 @@
       <div id="teleop-results" class="project-subblock">
         <h4 style="color:var(--headline); margin-bottom: var(--space-3);">Measuring and cutting latency</h4>
         <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
-          You can't fix lag you can't see, so I built the measuring tools first: a clock-offset tool that syncs the two laptops to within about 3 ms (the system clock was off by about 600 ms), a packet-capture tool for video bitrate and loss, and a frame matcher that pairs each frame the robot rendered with what appeared on the operator's screen. With those, each leg of the round trip could be measured, and the legs added up to within 2.9 ms of the measured total.
+          Remote teleop spans two laptops, so I built the tools to measure it first: a clock-offset tool accurate to ±3 ms (one clock was 600 ms off), new per-layer probes, a two-site report whose legs sum to within 2.9 ms of the measured total, and a frame matcher for what the operator actually saw. Then one fix at a time, same rig, same network conditions:
         </p>
+        <div class="db" role="img" aria-label="hw4, old path and hw9, station path, per row">
+          <div class="db-legend"><span class="db-key"><span class="db-dot db-before" style="position:static;margin:0"></span>hw4, old path</span><span class="db-key"><span class="db-dot db-after" style="position:static;margin:0"></span>hw9, station path</span></div>
+          <div class="db-row" title="Round trip, command to echo: 234.7 → 179.4 ms (everything below)"><span class="db-label">Round trip, command to echo</span><span class="db-track"><span class="db-bar" style="left:74.75%;width:23.04%"></span><span class="db-dot db-before" style="left:97.79%"></span><span class="db-dot db-after" style="left:74.75%"></span></span><span class="db-val">234.7 → <strong>179.4</strong> ms</span></div>
+          <div class="db-row" title="Camera to operator's screen: 202.2 → 146.3 ms (everything below)"><span class="db-label">Camera to operator's screen</span><span class="db-track"><span class="db-bar" style="left:60.96%;width:23.29%"></span><span class="db-dot db-before" style="left:84.25%"></span><span class="db-dot db-after" style="left:60.96%"></span></span><span class="db-val">202.2 → <strong>146.3</strong> ms</span></div>
+          <div class="db-row" title="Video encode + network + decode: 104 → 66 ms (software H.264 decode; the GPU decoder held each frame ~1 frame period)"><span class="db-label">Video encode + network + decode</span><span class="db-track"><span class="db-bar" style="left:27.50%;width:15.83%"></span><span class="db-dot db-before" style="left:43.33%"></span><span class="db-dot db-after" style="left:27.50%"></span></span><span class="db-val">104 → <strong>66</strong> ms</span></div>
+          <div class="db-row" title="Operator site: pose to sent: 28.5 → 5.4 ms (no second controller on the operator laptop)"><span class="db-label">Operator site: pose to sent</span><span class="db-track"><span class="db-bar" style="left:2.25%;width:9.62%"></span><span class="db-dot db-before" style="left:11.88%"></span><span class="db-dot db-after" style="left:2.25%"></span></span><span class="db-val">28.5 → <strong>5.4</strong> ms</span></div>
+          <div class="db-row" title="Camera frame to sent: 23.1 → 2.4 ms (each camera sends on arrival; wrist cameras no longer wait for top)"><span class="db-label">Camera frame to sent</span><span class="db-track"><span class="db-bar" style="left:1.00%;width:8.62%"></span><span class="db-dot db-before" style="left:9.62%"></span><span class="db-dot db-after" style="left:1.00%"></span></span><span class="db-val">23.1 → <strong>2.4</strong> ms</span></div>
+          <div class="db-row" title="Viewer receives frame: 22.6 → 5.1 ms (viewer wakes on its socket, not a clock)"><span class="db-label">Viewer receives frame</span><span class="db-track"><span class="db-bar" style="left:2.12%;width:7.29%"></span><span class="db-dot db-before" style="left:9.42%"></span><span class="db-dot db-after" style="left:2.12%"></span></span><span class="db-val">22.6 → <strong>5.1</strong> ms</span></div>
+          <div class="db-row" title="Robot: controller to control loop: 20 → 5.2 ms (controller tick phase-locked 6 ms ahead of the loop)"><span class="db-label">Robot: controller to control loop</span><span class="db-track"><span class="db-bar" style="left:2.17%;width:6.17%"></span><span class="db-dot db-before" style="left:8.33%"></span><span class="db-dot db-after" style="left:2.17%"></span></span><span class="db-val">20 → <strong>5.2</strong> ms</span></div>
+          <div class="db-row" title="Robot state to republished: 16.6 → 0.45 ms (republish on arrival, not on a timer)"><span class="db-label">Robot state to republished</span><span class="db-track"><span class="db-bar" style="left:0.19%;width:6.73%"></span><span class="db-dot db-before" style="left:6.92%"></span><span class="db-dot db-after" style="left:0.19%"></span></span><span class="db-val">16.6 → <strong>0.45</strong> ms</span></div>
+          <div class="db-axis"><span></span><span><span>0</span><span>60</span><span>120</span><span>180</span><span>240 ms</span></span><span></span></div>
+          <details><summary>Show the numbers and what changed</summary>
+            <table><thead><tr><th>p50, real hardware</th><th>hw4</th><th>hw9</th><th>What changed</th></tr></thead><tbody><tr><td>Round trip, command to echo</td><td>234.7 ms</td><td>179.4 ms</td><td style="text-align:left">everything below</td></tr><tr><td>Camera to operator's screen</td><td>202.2 ms</td><td>146.3 ms</td><td style="text-align:left">everything below</td></tr><tr><td>Video encode + network + decode</td><td>104 ms</td><td>66 ms</td><td style="text-align:left">software H.264 decode; the GPU decoder held each frame ~1 frame period</td></tr><tr><td>Operator site: pose to sent</td><td>28.5 ms</td><td>5.4 ms</td><td style="text-align:left">no second controller on the operator laptop</td></tr><tr><td>Camera frame to sent</td><td>23.1 ms</td><td>2.4 ms</td><td style="text-align:left">each camera sends on arrival; wrist cameras no longer wait for top</td></tr><tr><td>Viewer receives frame</td><td>22.6 ms</td><td>5.1 ms</td><td style="text-align:left">viewer wakes on its socket, not a clock</td></tr><tr><td>Robot: controller to control loop</td><td>20 ms</td><td>5.2 ms</td><td style="text-align:left">controller tick phase-locked 6 ms ahead of the loop</td></tr><tr><td>Robot state to republished</td><td>16.6 ms</td><td>0.45 ms</td><td style="text-align:left">republish on arrival, not on a timer</td></tr></tbody></table>
+          </details>
+        </div>
+        <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
+          Our code is now about 35 ms of the 179 ms. Packet captures showed most of the rest is LiveKit Cloud placing the two laptops on different server groups (+55–58 ms, 5 of 7 runs). When both landed together, camera-to-screen was 98.8 ms.
+        </p>
+      </div>
+
+      <!-- VIEWER -->
+      <div id="viewer" class="project-block">
+        <h3>A Custom Robot Viewer</h3>
+        <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
+          The old viewer (Rerun) fell 12 seconds behind during remote teleop, because it keeps every frame. I built a browser viewer that only ever shows the newest one: cameras, 3D arms from the URDF and joint plots, all read-only.
+        </p>
+        <figure style="margin: var(--space-4) 0;">
+          <img loading="lazy" decoding="async" src="../assets/deploy/robot-viewer.webp" alt="The browser robot viewer: three camera panels above a 3D view of both arms and per-joint plots of measured against commanded angle" style="width:100%; border-radius: 8px;">
+          <figcaption>Cameras, 3D arms and joint plots (measured vs commanded), replaying a recorded take</figcaption>
+        </figure>
+        <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
+          Stress test, 2 minutes each at 6× the rig's normal data rate:
+        </p>
+        <div class="db" role="img" aria-label="start and after 2 min, per row">
+          <div class="db-legend"><span class="db-key"><span class="db-dot db-before" style="position:static;margin:0"></span>start</span><span class="db-key"><span class="db-dot db-after" style="position:static;margin:0"></span>after 2 min</span></div>
+          <div class="db-row" title="Old viewer (Rerun): 5.2 → 17.1 GB (feeding process buffered ~130 MB/s of unsent frames)"><span class="db-label">Old viewer (Rerun)</span><span class="db-track"><span class="db-bar" style="left:28.89%;width:66.11%"></span><span class="db-dot db-before" style="left:28.89%"></span><span class="db-dot db-after db-old" style="left:95.00%"></span></span><span class="db-val">5.2 → <strong>17.1</strong> GB</span></div>
+          <div class="db-row" title="My browser viewer: 0.37 → 0.39 GB (only ever holds the newest frame)"><span class="db-label">My browser viewer</span><span class="db-track"><span class="db-bar" style="left:2.07%;width:0.09%"></span><span class="db-dot db-before" style="left:2.07%"></span><span class="db-dot db-after" style="left:2.16%"></span></span><span class="db-val">0.37 → <strong>0.39</strong> GB</span></div>
+          <div class="db-axis"><span></span><span><span>0</span><span>6</span><span>12</span><span>18 GB</span></span><span></span></div>
+        </div>
+        <ul class="bullet-list">
+          <li>CPU 388% → <strong>210%</strong> of one core; frames steady at 30 fps, ~45 ms behind, instead of half dropped</li>
+          <li>The policy running beside it stayed fast: slowest 1% of inferences 25.1 → <strong>19.6 ms</strong></li>
+          <li>Still to fix: the browser renders on the policy's GPU</li>
+        </ul>
+      </div>
+
+      <!-- HEADSET -->
+      <div id="headset" class="project-block">
+        <h3>Headset Viewer</h3>
+        <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
+          A Meta Quest as the operator's screen: passthrough shows the leader arms in their hands, with the robot's cameras floating in the room.
+        </p>
+        <ul class="bullet-list">
+          <li>Panels and drawn blockers stay anchored in the room, even after the headset comes off</li>
+          <li>View-only by design, and a slow headset skips frames instead of lagging</li>
+          <li>Works at a remote station, or over the USB-C cable with no Wi-Fi</li>
+        </ul>
+      </div>
+
+      <!-- COMMISSIONING -->
+      <div id="commissioning" class="project-block">
+        <h3>Rig Commissioning &amp; Data Checks</h3>
+        <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
+          On one rig the arms' CAN buses and the leaders were both swapped in config. Teleop felt normal, but a week of takes filed each arm's motion under the other arm's camera. A replay check I built flagged it; I confirmed the wiring at the rig, fixed the config, and repaired the data.
+        </p>
+        <ul class="bullet-list">
+          <li><strong>Sim replay check:</strong> plays a take's joints on the MuJoCo cell beside the recorded video, so mix-ups show as rows that disagree</li>
+          <li><strong>Repair:</strong> 1,765 takes (11.6 h, 30.9 GB), each verified against the original and backed up, piloted 10 takes a day first</li>
+          <li><strong>Camera calibration:</strong> matched rig2 to rig5 by hand-set exposure and white balance against a white sheet and the gripper finger (median RGB within ~5)</li>
+          <li><strong>Take quality scores:</strong> separate kept from operator-rejected takes at AUROC 0.83–0.86</li>
+        </ul>
+        <figure style="margin: var(--space-4) 0;">
+          <img loading="lazy" decoding="async" src="../assets/deploy/glare-filter.webp" alt="Left: wrist-camera view of clear plastic bags after the glare filter. Right: a heat map of the glare it removed" style="width:100%; border-radius: 8px;">
+          <figcaption>Glare filter for clear bags: the filtered wrist view, and the shine it removed (~20–25 ms per camera)</figcaption>
+        </figure>
+      </div>
+
+      <!-- BRANCHES -->
+      <div id="branches" class="project-block">
+        <h3>Branches I Owned</h3>
         <div style="overflow-x: auto;">
           <table style="width:100%; border-collapse: collapse; font-size: var(--text-sm);">
-            <thead><tr style="border-bottom: 1px solid var(--border);"><th style="padding: var(--space-2); text-align: left; color: var(--headline);">Change</th><th style="padding: var(--space-2); text-align: right; color: var(--headline);">Before</th><th style="padding: var(--space-2); text-align: right; color: var(--headline);">After</th></tr></thead>
+            <thead><tr style="border-bottom: 1px solid var(--border);"><th style="padding: var(--space-2); text-align: left; color: var(--headline);">Branch</th><th style="padding: var(--space-2); text-align: right; color: var(--headline);">My commits</th><th style="padding: var(--space-2); text-align: left; color: var(--headline);">What it carried</th></tr></thead>
             <tbody>
-              <tr style="border-bottom: 1px solid var(--border);"><td style="padding: var(--space-2); text-align: left;">Operator-seen camera lag (p50, real hardware)</td><td style="padding: var(--space-2); text-align: right;">124–155 ms</td><td style="padding: var(--space-2); text-align: right;">72–83 ms</td></tr>
-              <tr style="border-bottom: 1px solid var(--border);"><td style="padding: var(--space-2); text-align: left;">Video encode + network + decode (software decode)</td><td style="padding: var(--space-2); text-align: right;">105–108 ms</td><td style="padding: var(--space-2); text-align: right;">~70 ms</td></tr>
-              <tr style="border-bottom: 1px solid var(--border);"><td style="padding: var(--space-2); text-align: left;">Command lag in the bridge (forward on arrival)</td><td style="padding: var(--space-2); text-align: right;">17.9 ms</td><td style="padding: var(--space-2); text-align: right;">1.5 ms</td></tr>
-              <tr style="border-bottom: 1px solid var(--border);"><td style="padding: var(--space-2); text-align: left;">Command lag at the robot (phase-locked loop)</td><td style="padding: var(--space-2); text-align: right;">30.3 ms</td><td style="padding: var(--space-2); text-align: right;">4.6 ms</td></tr>
-              <tr style="border-bottom: 1px solid var(--border);"><td style="padding: var(--space-2); text-align: left;">Round trip (p50)</td><td style="padding: var(--space-2); text-align: right;">174.9 ms</td><td style="padding: var(--space-2); text-align: right;">155.9 ms</td></tr>
-              <tr style="border-bottom: 1px solid var(--border);"><td style="padding: var(--space-2); text-align: left;">Camera frame size in the viewer</td><td style="padding: var(--space-2); text-align: right;">~900 KB</td><td style="padding: var(--space-2); text-align: right;">~43 KB</td></tr>
+              <tr style="border-bottom: 1px solid var(--border);"><td style="padding: var(--space-2);"><code>jetson-arm</code><br><span style="color:var(--text-faint)">Oct 28 – Dec 8</span></td><td style="padding: var(--space-2); text-align: right;">25 of 26</td><td style="padding: var(--space-2);">The Orin rig: direct CAN, leaders, cameras. Moved the project to Python 3.12 so the cameras could install on ARM; operator UI over ZeroTier only</td></tr>
+              <tr style="border-bottom: 1px solid var(--border);"><td style="padding: var(--space-2);"><code>teleop-pipeline</code><br><span style="color:var(--text-faint)">Nov 20 – Dec 8</span></td><td style="padding: var(--space-2); text-align: right;">25 of 33</td><td style="padding: var(--space-2);">Remote teleop: probes, latency fixes, station mode, loss handling, virtual leader</td></tr>
+              <tr style="border-bottom: 1px solid var(--border);"><td style="padding: var(--space-2);"><code>teleop-pipeline-quest</code><br><span style="color:var(--text-faint)">Nov 20 – Dec 9</span></td><td style="padding: var(--space-2); text-align: right;">32 of 47</td><td style="padding: var(--space-2);">The Quest headset viewer and hand-guided waypoints, kept in step with teleop and main</td></tr>
             </tbody>
           </table>
         </div>
@@ -270,7 +402,7 @@
       <div id="looking-back" class="project-block">
         <h3>Looking Back</h3>
         <p style="color:var(--text); font-size: var(--text-sm); margin-bottom: var(--space-4);">
-          Going from academic research to real deployments has been as wild and rewarding as I hoped. The lesson that stuck is that reliability is most of the job. A robot that works in a demo isn't deployed; the work is in the cable that doesn't drop, the arm that holds still when the link dies, and the operator who can trust what they see on screen.
+          Going from research to real deployments taught me that reliability is most of the job: the cable that doesn't drop, the arm that holds when the link dies, the screen the operator can trust. And on a robot that learns, a wiring mistake doesn't always fault. It can hide in the training data, so I now check recorded data against the physical robot when commissioning every rig.
         </p>
       </div>
 
